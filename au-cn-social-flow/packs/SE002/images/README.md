@@ -1,32 +1,26 @@
-# SE002 Image Sources
+# SE002 Images
 
-本目录保存 `SE002` 的候选图片文件。
+download_status:
 
-## 文件清单
+- selected_images_downloaded: 3
+- candidate_images_pending_download: 4
 
-### `01-match-adelaide-oval.jpg`
-- 用途：比赛现场主图
-- 来源页：https://commons.wikimedia.org/wiki/File:Australian_Rules_Football(GN14991).jpg
-- 原图地址：https://upload.wikimedia.org/wikipedia/commons/4/4f/Australian_Rules_Football%28GN14991%29.jpg
-- 授权：CC0
-- 备注：阿德莱德椭圆球场比赛画面，适合做“比赛现场”类配图
+# selected_images_registry
 
-### `02-crowd-mcg.jpg`
-- 用途：球场观众氛围图
-- 来源页：https://commons.wikimedia.org/wiki/File:Football_crowd_MCG.jpg
-- 原图地址：https://upload.wikimedia.org/wikipedia/commons/4/49/Football_crowd_MCG.jpg
-- 授权：Public domain
-- 备注：MCG 满场观众，适合做“体育文化氛围”类配图
+- `afl-mcg-main.jpg` | source_page: `https://commons.wikimedia.org/wiki/File:AFL_MCG.jpg` | license: `CC BY 2.0` | attribution: `Anj Simmons / Wikimedia Commons` | use_case: 主图总览 | local_save_path: `packs/SE002/images/afl-mcg-main.jpg`
+- `pack-of-australian-rules-footballers.jpg` | source_page: `https://commons.wikimedia.org/wiki/File:Pack_of_Australian_rules_footballers.jpg` | license: `CC BY-SA 2.0` | attribution: `Kerrie _ / Wikimedia Commons` | use_case: 动作图 | local_save_path: `packs/SE002/images/pack-of-australian-rules-footballers.jpg`
+- `attendance-afl-crowd.jpg` | source_page: `https://commons.wikimedia.org/wiki/File:Attendance_afl.jpg` | license: `CC BY 2.0` | attribution: `thomasdotorg / Wikimedia Commons` | use_case: 看台氛围图 | local_save_path: `packs/SE002/images/attendance-afl-crowd.jpg`
 
-### `03-fans-afl-grand-final.jpg`
-- 用途：球迷文化图
-- 来源页：https://commons.wikimedia.org/wiki/File:GWS_Giants_fans_ahead_of_2019_AFL_Grand_Final.jpg
-- 原图地址：https://upload.wikimedia.org/wikipedia/commons/a/a2/GWS_Giants_fans_ahead_of_2019_AFL_Grand_Final.jpg
-- 授权：CC BY-SA 4.0
-- 备注：总决赛前球迷步行前往球场，适合做“球迷归属感 / 比赛日氛围”类配图
+# candidate_images_registry
 
-## 使用提醒
+- `aussie-rules-at-the-mcg.jpg` | source_page: `https://commons.wikimedia.org/wiki/File:Aussie_Rules_at_the_MCG.jpg` | license: `CC BY 2.0` | attribution: `Simon, Mandy, Joshua, Bradley and baby Karla Yeo / Wikimedia Commons` | status: `pending_download`
+- `aussie-rules-wikipedia.jpg` | source_page: `https://commons.wikimedia.org/wiki/File:Aussie_rules_wikipedia.jpg` | license: `Public domain` | attribution: `Robert Merkel / Wikimedia Commons` | status: `pending_download`
+- `afl-tackle.jpg` | source_page: `https://commons.wikimedia.org/wiki/File:Afl_tackle.jpg` | license: `Public domain` | attribution: `Rulesfan / Wikimedia Commons` | status: `pending_download`
+- `crowd-watching-afl-brisbane-1947.jpg` | source_page: `https://commons.wikimedia.org/wiki/File:Crowd_watching_AFL_game_in_Brisbane,_1947_(27443050650).jpg` | license: `Flickr Commons - No known copyright restrictions` | attribution: `State Library of Queensland, Australia / Wikimedia Commons` | status: `pending_download`
 
-- 使用前仍建议打开来源页，再核对一次授权说明
-- `CC BY-SA` 图片发布时应保留作者署名与相应授权信息
-- 如果平台对署名展示不方便，优先使用 `CC0` 或 `Public domain` 图片
+# license_summary
+
+- 当前 `selected_images` 全部来自 Wikimedia Commons，并已与 `image_plan.md` 一一对应。
+- 发布时至少需要在正文末尾、评论区或图片署名位保留来源页和作者署名。
+- `CC BY-SA 2.0` 图片如果做明显二次改动，需继续保留相同方式共享的注意事项。
+- `Flickr Commons - No known copyright restrictions` 候选图未进入最终选图，以避免授权表达不够直接带来的发布风险。
