@@ -1,32 +1,20 @@
 # AU CN Social Flow
 
-这是一个基于文件和固定字段驱动的中文澳洲文化社交媒体内容工作流。
+## Scope
 
-## 用途
+- Input: `slow-english/posts/{{source_id}}.md`
+- Output root: `packs/{{source_id}}/`
+- Goal: generate Chinese social content for Chinese-speaking residents in Australia
+- Default: execute workflow, write files, update tracking, do not publish
+- Canonical intermediate store: `packs/{{source_id}}/workflow_outputs.md`
 
-- 以 `slow-english/posts/` 中的英文 podcast 正文为输入
-- 生成面向在澳华人的中文社交媒体内容
-- 主题聚焦澳洲文化、生活方式、制度、习惯、地方特色与社会常识
-- 每篇内容生成一个独立素材包
-- 配图优先真实照片，并记录来源、授权和本地保存状态
-
-## 核心原则
-
-- 用目录表示阶段
-- 用文件表示模块
-- 用固定字段连接上下游
-- 上游负责提炼，下游负责执行，不重复做同一层工作
-- 每一步完成后都要同步更新 tracking
-- 审核未通过时必须明确回退模块
-- 素材包完成不等于平台适配完成
-
-## 配置加载顺序
+## Load Order
 
 1. `00_core/system_role.md`
 2. `00_core/global_rules.md`
 3. `00_core/project_profile.md`
 
-## 主流程顺序
+## Main Flow
 
 1. `01_input/source_analysis.md`
 2. `02_plan/content_strategy.md`
@@ -37,12 +25,12 @@
 7. `06_platform/platform_adaptation.md`
 8. `publish`
 
-说明：
+Notes:
 
-- `05_output/update_tracking.md` 是伴随动作，不是独立主阶段
-- `current_stage` 统一表示下一步待处理的主阶段；终态时使用 `ready_to_publish`、`published` 或 `blocked`
+- `05_output/update_tracking.md` is a companion action, not a main stage
+- `current_stage` is the next main stage; final values: `ready_to_publish`, `published`, `blocked`
 
-## 统一传递字段
+## Shared Fields
 
 - `source_analysis`
 - `content_strategy`
@@ -56,53 +44,59 @@
 - `updated_at`
 - `notes`
 
-## 素材包结构
+## Disk Outputs
 
-建议目录形态：
+- Always append or refresh completed stage outputs in `packs/{{source_id}}/workflow_outputs.md`
+- `post_generation`: write `packs/{{source_id}}/post.md`
+- `image_sourcing`: write `packs/{{source_id}}/image_plan.md`
+- `review_checklist`: write `packs/{{source_id}}/notes.md`
+- `material_pack_spec`: finalize `packs/{{source_id}}/meta.md` and `packs/{{source_id}}/images/README.md`; refresh `post.md`, `image_plan.md`, `notes.md` if needed
+- `platform_adaptation`: write `packs/{{source_id}}/platform_assets.md`
+- Material pack is complete only when `post.md`, `meta.md`, `image_plan.md`, `notes.md`, `images/README.md` all exist
 
-- `packs/SE001/`
-- `packs/SE002/`
-- 每个目录对应一个 `source_id`
+## Dependencies
 
-完整素材包至少包含：
-
-- `post.md`：中文正文
-- `meta.md`：标题、摘要、标签、短版种子和发布建议
-- `image_plan.md`：正文主题对应的搜图方案、英文关键词、候选图和最终选图
-- `notes.md`：审核摘要、人工跟进项和发布风险
-- `images/README.md`：图片来源、授权、下载状态和用途说明
-
-补充说明：
-
-- `images/` 目录用于存放已下载图片；如果尚未下载，也要在 `images/README.md` 中明确写出 `pending_download`
-- `platform_assets.md` 是平台适配阶段的归档产物，位置为 `packs/{{source_id}}/platform_assets.md`
-- `platform_assets.md` 不是 `material_pack` 完成的前置门槛
-
-## 阶段依赖与回退
-
-- `03_generate/post_generation.md` 必须先于 `03_generate/image_sourcing.md`
-- `03_generate/image_sourcing.md` 必须依赖 `draft_post`，不得跳过正文直接找图
-- `04_review/review_checklist.md` 输出统一为 `review_report`
-- 只有 `review_report.status = completed` 时，才允许进入 `05_output/material_pack_spec.md`
-- 如果 `review_report.status = needs_review`，必须填写 `rework_target` 并回退到对应模块
-- 如果 `review_report.status = blocked`，`current_stage` 应写为 `blocked`
-- `material_pack` 完成后进入 `platform_adaptation`
-- 只有 `platform_status = completed` 时，才允许进入 `ready_to_publish`
-
-## 模块职责
-
-- `01_input/source_analysis.md`：输出 `source_analysis`，核心是 `content_breakdown`
-- `02_plan/content_strategy.md`：输出 `content_strategy`，核心是 `核心内容拆解` 段的 `section_blueprint` 和 `subtopic_usage_plan`
-- `03_generate/post_generation.md`：输出 `post_generation`，核心是 `recommended_title`、`summary`、`draft_post` 和 `short_version_seed`
-- `03_generate/image_sourcing.md`：输出 `image_sourcing`，核心是 `image_topics`、`candidate_images`、`selected_images` 和 `license_notes`
-- `04_review/review_checklist.md`：输出 `review_report`，决定通过、回退或阻断
-- `05_output/material_pack_spec.md`：将通过审核的结果整理成固定素材包，并输出 `material_pack`
-- `06_platform/platform_adaptation.md`：基于 `material_pack` 生成分平台产物，并归档为 `platform_assets`
+- `image_sourcing` requires `draft_post`
+- `review_checklist` requires `source_analysis`, `content_strategy`, `post_generation`, `image_sourcing`
+- `material_pack_spec` requires `review_report.status = completed`
+- `platform_adaptation` requires `material_pack`
+- do not skip upstream dependencies
 
 ## Tracking
 
-建议同时维护：
+- files:
+  - `tracking/content_pipeline.tsv`
+  - `tracking/status_legend.md`
+  - `05_output/update_tracking.md`
+- update tracking after each completed main stage
+- if local files and tracking conflict, prefer verifiable local file state + stage dependency rules, then repair tracking
 
-- `tracking/content_pipeline.tsv`：整套内容生产进度表
-- `tracking/status_legend.md`：状态定义说明
-- `05_output/update_tracking.md`：状态回写规则
+## Agent Contract
+
+When user provides only `SEXXX` or `执行 SEXXX`, agent must:
+
+1. read this file
+2. read files in Load Order
+3. locate `slow-english/posts/{{source_id}}.md`
+4. inspect tracking
+5. start from `current_stage`; if missing, start from `source_analysis`
+6. continue until `ready_to_publish`, unless user limits scope or flow becomes `blocked`
+7. write outputs to project files, not only chat
+8. use only current source file, current workflow files, current tracking, and current local outputs for the same `source_id` when resuming
+9. do not use `git` history, deleted files, other source packs, or example packs as generation reference unless user explicitly asks to compare, restore, or review history
+
+## Scope Variants
+
+- `只到正文` / `只生成文案`: stop after `03_generate/post_generation.md`; write only `workflow_outputs.md` and `post.md`; update tracking as `post_generation` completed; do not create `meta.md`, `image_plan.md`, `notes.md`, `images/README.md`, `platform_assets.md`
+- `不生成图片`: do not enter `03_generate/image_sourcing.md`; if `post_generation` is not completed, continue until `post_generation` completes and then stop; otherwise stop immediately; do not create image, review, material-pack, or platform files
+- `重跑 {{source_id}}`: rerun from `source_analysis` using current source and current workflow files; rebuild files in scope; do not restore old content from history
+- `清空 {{source_id}}`: delete generated pack files for this `source_id` and reset tracking to `source_analysis`
+- If both `只到正文` and `不生成图片` are present, stop after `post_generation`
+
+## Command Templates
+
+- `按 au-cn-social-flow/README.md 执行 SE002`
+- `按 au-cn-social-flow/README.md 执行 SE002，只到正文`
+- `按 au-cn-social-flow/README.md 执行 SE002，不生成图片`
+- `按 au-cn-social-flow/README.md 重跑 SE002`
+- `按 au-cn-social-flow/README.md 清空 SE002`

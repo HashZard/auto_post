@@ -28,12 +28,21 @@
 
 - `packs/{{source_id}}/`
 
+上游落盘约定：
+
+- `workflow_outputs.md` 可并存，用于保存结构化中间结果，但不算素材包必需文件
+- `post.md` 可能已由 `post_generation` 写出；本阶段应校验并刷新为最新 `draft_post`
+- `image_plan.md` 可能已由 `image_sourcing` 写出；本阶段应校验并刷新为最新图片方案
+- `notes.md` 可能已由 `review_checklist` 写出；本阶段应校验并对齐最新 `review_report`
+- 不要通过 `git` 历史、已删除文件或其他 `source_id` 的 pack 推断当前素材包内容
+
 必须生成以下文件：
 
 ## `post.md`
 
 - 保存 `draft_post`
 - 不混入大段 tracking 信息
+- 如果文件已存在，用当前 `post_generation.draft_post` 覆盖刷新
 
 ## `meta.md`
 
@@ -66,6 +75,7 @@
 
 - `image_plan.md` 必须直接沿用 `image_sourcing` 的字段名
 - `selected_images` 必须与 `images/README.md` 中的登记信息一一对应
+- 如果文件已存在，用当前 `image_sourcing` 覆盖刷新
 
 ## `notes.md`
 
@@ -76,6 +86,7 @@
 - `# manual_follow_ups`
 - `# publishing_risks`
 - `# revision_history`
+- 内容必须可追溯到当前 `review_report`
 
 ## `images/README.md`
 

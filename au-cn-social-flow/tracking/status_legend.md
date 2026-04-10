@@ -86,7 +86,9 @@
 
 ## 判定建议
 
-- 已有完整 `post.md` 但无图片候选与授权记录：`rewrite_status = completed`，`image_status = in_progress`
+- 已完成 `post_generation`，且已有 `post.md` 与对应 `workflow_outputs.md`，但尚未开始找图：`rewrite_status = completed`，`image_status = pending`，`current_stage = image_sourcing`
+- 已开始整理候选图但尚未完成 `image_sourcing`：`image_status = in_progress`
+- `只到正文` 时只要求存在 `workflow_outputs.md` 与 `post.md`；不要求 `meta.md`、`image_plan.md`、`notes.md`、`images/README.md`
 - 已有 `post.md`、`meta.md`、`image_plan.md`、`notes.md`、`images/README.md`，且 `image_plan.md` 与 `images/README.md` 的字段和登记已能对应：可以判为 `material_pack_status = completed`，但不代表可直接发布
 - 素材包做完但还没转小红书或公众号版本：`platform_status = pending`
 - 已经定好发布日期但没发：`publish_status = scheduled`
